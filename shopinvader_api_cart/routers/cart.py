@@ -7,19 +7,16 @@ from typing import Annotated
 from uuid import UUID
 
 from fastapi import APIRouter, Depends, Response
-
 from odoo import _, api, models
-from odoo.exceptions import MissingError
-from odoo.tools import float_compare
-
 from odoo.addons.base.models.res_partner import Partner as ResPartner
 from odoo.addons.fastapi.dependencies import (
     authenticated_partner,
     authenticated_partner_env,
 )
-from odoo.addons.sale.models.sale_order import SaleOrder
-from odoo.addons.sale.models.sale_order_line import SaleOrderLine
+from odoo.addons.sale.models.sale import SaleOrder, SaleOrderLine
 from odoo.addons.shopinvader_schema_sale.schemas import Sale
+from odoo.exceptions import MissingError
+from odoo.tools import float_compare
 
 from ..schemas import CartSyncInput, CartTransaction, CartUpdateInput
 
@@ -292,12 +289,14 @@ class ShopinvaderApiCartRouterHelper(models.AbstractModel):
         if not transactions:
             return cart
         if not cart:
-            cart = self.env["sale.order"]._create_empty_cart(partner.id)
+            cart = self.env["sale.order"].sudo()._create_empty_cart(partner.id)
         if not uuid or cart.uuid == uuid:
             # only apply transaction to a cart if:
             # * no cart_uuid -> new cart
             # * cart_uuid = cart.uuid: Existing cart and transaction for this cart
-            self._apply_transactions(cart, transactions)
+
+            cart = cart.sudo()
+            self.sudo()._apply_transactions(cart, transactions)
         return cart
 
     def _prepare_update_cart_vals(self, data: CartUpdateInput, cart: SaleOrder) -> dict:
@@ -341,6 +340,5 @@ class ShopinvaderApiCartRouterHelper(models.AbstractModel):
 
         vals = self._prepare_update_cart_vals(data, cart)
         self._check_update_cart_addresses(partner, vals)
-        cart.write(vals)
-
+        cart.sudo().write(vals)
         return cart
