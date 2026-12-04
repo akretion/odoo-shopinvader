@@ -13,9 +13,7 @@
     "license": "AGPL-3",
     "application": False,
     "installable": True,
-    "depends": [
-        "shopinvader",
-    ],
+    "depends": ["product"],
     "data": [
         "views/product_template.xml",
         "security/ir.model.access.csv",
