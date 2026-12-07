@@ -11,7 +11,7 @@ class ProductCategory(models.Model):
 
     url_need_refresh = fields.Boolean(recursive=True)
 
-    def _update_url_key(self, referential="global", lang=None):
+    def _update_url_key(self, referential=None, lang=None):
         # Ensure that parent url is up to date before updating the current url
         if self.parent_id:
             self.parent_id._update_url_key(referential=referential, lang=lang)
