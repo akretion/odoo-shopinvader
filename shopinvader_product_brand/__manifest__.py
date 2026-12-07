@@ -16,8 +16,8 @@
     "depends": [
         # OCA
         "product_brand",
+        "base_url", # From server-tools 18.0
         # Shopinvader
-        "shopinvader_base_url",
         "shopinvader_product",
         "shopinvader_product_seo",
     ],

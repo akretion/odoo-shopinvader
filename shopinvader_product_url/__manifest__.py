@@ -13,7 +13,7 @@
     "author": " Akretion, ACSONE SA/NV",
     "license": "AGPL-3",
     "depends": [
-        "shopinvader_base_url",
+        "base_url", # From server-tools 18.0
         "shopinvader_product",
     ],
     "data": [],
